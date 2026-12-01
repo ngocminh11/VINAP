@@ -3,7 +3,7 @@
 @section('content')
 
 {{-- ================= HERO ================= --}}
-<section class="relative h-[640px] lg:h-[720px] overflow-hidden">
+<section class="relative h-[420px] sm:h-[520px] md:h-[640px] lg:h-[720px] overflow-hidden rounded-2xl md:rounded-none">
 
 <img src="{{ asset('images/VPC/VPC_3.jpg') }}"
 class="absolute inset-0 w-full h-full object-cover">
@@ -11,18 +11,18 @@ class="absolute inset-0 w-full h-full object-cover">
     <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,12,20,0.85)_0%,rgba(6,12,20,0.65)_40%,rgba(6,12,20,0.2)_70%,transparent_100%)]"></div>
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(201,169,110,0.25),transparent_60%)]"></div>
 
-    <div class="relative z-10 max-w-6xl mx-auto px-6 h-full flex items-center">
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 h-full flex items-center">
         <div class="text-white max-w-[640px]">
 
-            <p class="text-[13px] tracking-[0.28em] uppercase opacity-70 mb-5">
+            <p class="text-[11px] sm:text-[13px] tracking-[0.2em] sm:tracking-[0.28em] uppercase opacity-70 mb-4 sm:mb-5">
                 VINAP & VPC Asia Pacific
             </p>
 
-            <h1 class="text-[clamp(3rem,6vw,5.2rem)] leading-[1.05] font-medium tracking-[-0.02em]">
+            <h1 class="text-[clamp(2.25rem,8vw,5.2rem)] leading-[1.05] font-medium tracking-[-0.02em]">
                 Trusted Valuation
             </h1>
 
-            <h2 class="mt-3 text-[clamp(1.4rem,2.4vw,2rem)] tracking-[0.18em] uppercase opacity-80">
+            <h2 class="mt-3 text-[clamp(1.1rem,4vw,2rem)] tracking-[0.18em] uppercase opacity-80">
                 Global Reach
             </h2>
 
@@ -32,26 +32,26 @@ class="absolute inset-0 w-full h-full object-cover">
 
 
 {{-- ================= STATS ================= --}}
-<section class="relative -mt-16 z-20">
-    <div class="max-w-6xl mx-auto px-6">
+<section class="relative -mt-10 md:-mt-16 z-20">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6">
         <div class="bg-white/90 backdrop-blur-xl rounded-[22px] shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
-            <div class="grid grid-cols-3 text-center py-8">
+            <div class="grid grid-cols-3 text-center py-5 md:py-8">
 
                 <div>
-                    <div class="text-[34px] font-semibold text-[#c9a96e]">25+</div>
-                    <div class="mt-2 text-[15px] text-gray-800">Offices</div>
+                    <div class="text-2xl sm:text-[34px] font-semibold text-[#c9a96e]">25+</div>
+                    <div class="mt-1 sm:mt-2 text-[13px] sm:text-[15px] text-gray-800">Offices</div>
                     <div class="text-xs text-gray-500">Văn phòng</div>
                 </div>
 
                 <div class="border-x border-gray-200">
-                    <div class="text-[34px] font-semibold text-[#c9a96e]">450+</div>
-                    <div class="mt-2 text-[15px] text-gray-800">Professionals</div>
+                    <div class="text-2xl sm:text-[34px] font-semibold text-[#c9a96e]">450+</div>
+                    <div class="mt-1 sm:mt-2 text-[13px] sm:text-[15px] text-gray-800">Professionals</div>
                     <div class="text-xs text-gray-500">Chuyên gia</div>
                 </div>
 
                 <div>
-                    <div class="text-[34px] font-semibold text-[#c9a96e]">12</div>
-                    <div class="mt-2 text-[15px] text-gray-800">Countries</div>
+                    <div class="text-2xl sm:text-[34px] font-semibold text-[#c9a96e]">12</div>
+                    <div class="mt-1 sm:mt-2 text-[13px] sm:text-[15px] text-gray-800">Countries</div>
                     <div class="text-xs text-gray-500">Quốc gia</div>
                 </div>
 
@@ -62,22 +62,22 @@ class="absolute inset-0 w-full h-full object-cover">
 
 
 {{-- ================= CONTENT ================= --}}
-<section class="py-20 bg-[#f8f6f2] relative overflow-hidden">
+<section class="py-12 md:py-20 bg-[#f8f6f2] relative overflow-hidden">
 
     <div class="absolute inset-0 opacity-[0.15] bg-[radial-gradient(circle_at_70%_30%,rgba(201,169,110,0.3),transparent_60%)]"></div>
 
-    <div class="relative max-w-6xl mx-auto px-6">
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
 
         {{-- ===== TITLE ===== --}}
-        <div class="max-w-3xl mb-14">
+        <div class="max-w-3xl mb-10 md:mb-14">
 
-            <h2 class="text-[34px] md:text-[42px] leading-[1.2] font-medium tracking-[-0.03em] text-gray-900">
+            <h2 class="text-[26px] sm:text-[34px] md:text-[42px] leading-[1.2] font-medium tracking-[-0.03em] text-gray-900">
                 VINAP là một trong những thành viên của
-                <br>
+                <br class="hidden sm:block">
                 <span class="text-[#c9a96e]">VPC Châu Á Thái Bình Dương</span>
             </h2>
 
-            <p class="mt-4 text-[14px] tracking-[0.18em] uppercase text-gray-400">
+            <p class="mt-4 text-[12px] sm:text-[14px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-gray-400">
                 VINAP is a member of VPC Asia Pacific
             </p>
 
@@ -85,7 +85,7 @@ class="absolute inset-0 w-full h-full object-cover">
 
 
         {{-- ===== TEXT BLOCK ===== --}}
-        <div class="grid md:grid-cols-2 gap-16">
+        <div class="grid md:grid-cols-2 gap-12 md:gap-16">
 
             {{-- VI --}}
             <div>
@@ -95,7 +95,7 @@ class="absolute inset-0 w-full h-full object-cover">
                     VINAP & VPC
                 </h3>
 
-                <div class="space-y-5 text-[16px] leading-[1.95] text-gray-700">
+                <div class="space-y-5 text-[15px] sm:text-[16px] leading-[1.8] sm:leading-[1.95] text-gray-700">
 
                     <p>
                         Năm 2004, <strong>VPC Asia Pacific Ltd. (VPC Asia Pacific)</strong> ra mắt 
@@ -141,7 +141,7 @@ class="absolute inset-0 w-full h-full object-cover">
 
                 <p class="text-gray-500 mb-5">A Global Network</p>
 
-                <div class="space-y-5 text-[16px] leading-[1.95] text-gray-700">
+                <div class="space-y-5 text-[15px] sm:text-[16px] leading-[1.8] sm:leading-[1.95] text-gray-700">
 
                     <p>
                         In 2004, <strong>VPC Asia Pacific Ltd. (VPC Asia Pacific)</strong> launched its 

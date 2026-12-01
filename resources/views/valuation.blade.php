@@ -9,16 +9,16 @@
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[900px] rounded-full border border-emerald-500"></div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 md:px-8 py-20 relative z-10">
+    <div class="max-w-7xl mx-auto md:px-8 py-8 md:py-20 relative z-10">
 
         {{-- HEADER --}}
-        <div class="text-center mb-16">
+        <div class="text-center mb-10 md:mb-16">
 
-            <p class="uppercase tracking-[0.3em] text-brand text-sm font-semibold">
+            <p class="uppercase tracking-[0.2em] md:tracking-[0.3em] text-brand text-xs md:text-sm font-semibold">
                 Professional appraisal services
             </p>
 
-            <h1 class="mt-5 text-4xl md:text-6xl font-black text-slate-900 tracking-tight">
+            <h1 class="mt-5 text-3xl sm:text-4xl md:text-6xl font-black text-slate-900 tracking-tight">
                 Thẩm định giá
             </h1>
 
@@ -32,10 +32,10 @@
 
 
         {{-- QUICK LINKS --}}
-        <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-5 mb-16">
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5 mb-10 md:mb-16">
 
             <a href="/government-real-estate-valuation"
-               class="group rounded-3xl border border-neutral-200 bg-white p-7 hover:border-brand hover:-translate-y-1 transition duration-300 shadow-sm hover:shadow-xl">
+               class="group rounded-3xl border border-neutral-200 bg-white p-5 md:p-7 hover:border-brand hover:-translate-y-1 transition duration-300 shadow-sm hover:shadow-xl">
 
                 <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition">
                     <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -60,7 +60,7 @@
 
 
             <a href="/real-estate-valuation"
-               class="group rounded-3xl border border-neutral-200 bg-white p-7 hover:border-brand hover:-translate-y-1 transition duration-300 shadow-sm hover:shadow-xl">
+               class="group rounded-3xl border border-neutral-200 bg-white p-5 md:p-7 hover:border-brand hover:-translate-y-1 transition duration-300 shadow-sm hover:shadow-xl">
 
                 <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition">
                     <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -85,7 +85,7 @@
 
 
             <a href="/movable-assets-valuation"
-               class="group rounded-3xl border border-neutral-200 bg-white p-7 hover:border-brand hover:-translate-y-1 transition duration-300 shadow-sm hover:shadow-xl">
+               class="group rounded-3xl border border-neutral-200 bg-white p-5 md:p-7 hover:border-brand hover:-translate-y-1 transition duration-300 shadow-sm hover:shadow-xl">
 
                 <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition">
                     <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -110,7 +110,7 @@
 
 
             <a href="/private-price-list-2020"
-               class="group rounded-3xl border border-neutral-200 bg-white p-7 hover:border-brand hover:-translate-y-1 transition duration-300 shadow-sm hover:shadow-xl">
+               class="group rounded-3xl border border-neutral-200 bg-white p-5 md:p-7 hover:border-brand hover:-translate-y-1 transition duration-300 shadow-sm hover:shadow-xl">
 
                 <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-brand mb-5 group-hover:scale-110 transition">
                     <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -137,13 +137,13 @@
 
 
         {{-- CONTENT --}}
-        <div class="grid xl:grid-cols-2 gap-10">
+        <div class="grid xl:grid-cols-2 gap-6 md:gap-10">
 
             {{-- VIETNAMESE --}}
-            <div class="rounded-[32px] border border-neutral-200 bg-white p-8 md:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.04)]">
+            <div class="rounded-3xl md:rounded-[32px] border border-neutral-200 bg-white p-5 sm:p-8 md:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.04)]">
 
                 <div class="flex items-center gap-4 mb-8">
-                    <div class="w-14 h-14 rounded-2xl bg-brand text-white flex items-center justify-center font-bold text-xl shadow-lg">
+                    <div class="w-12 h-12 md:w-14 md:h-14 shrink-0 rounded-2xl bg-brand text-white flex items-center justify-center font-bold text-xl shadow-lg">
                         VN
                     </div>
 
@@ -159,7 +159,7 @@
                 </div>
 
 
-                <div class="space-y-6 text-[15px] leading-8 text-neutral-700">
+                <div class="space-y-6 text-[15px] leading-7 md:leading-8 text-neutral-700">
 
                     <p>
                         <strong class="text-slate-900">VINAP</strong> cung cấp nhiều dịch vụ thẩm định giá đặc biệt cho các loại tài sản khác nhau với các mục đích thẩm định giá khác nhau như thực hiện nghĩa vụ tài chính, thanh lý tài sản Nhà nước, cho thuê, mua bán, xử lý vụ án, tài sản đảm bảo, xử lý nợ.... VINAP luôn thể hiện tính chuyên nghiệp cao trong việc cung cấp cho Khách hàng nhiều dịch vụ.
@@ -211,14 +211,14 @@
 
 
             {{-- ENGLISH --}}
-            <div class="rounded-[32px] bg-slate-950 p-8 md:p-10 text-white shadow-[0_20px_60px_rgba(0,0,0,0.08)] relative overflow-hidden">
+            <div class="rounded-3xl md:rounded-[32px] bg-slate-950 p-5 sm:p-8 md:p-10 text-white shadow-[0_20px_60px_rgba(0,0,0,0.08)] relative overflow-hidden">
 
                 <div class="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl"></div>
 
                 <div class="relative z-10">
 
                     <div class="flex items-center gap-4 mb-8">
-                        <div class="w-14 h-14 rounded-2xl bg-white text-slate-900 flex items-center justify-center font-bold text-xl shadow-lg">
+                        <div class="w-12 h-12 md:w-14 md:h-14 shrink-0 rounded-2xl bg-white text-slate-900 flex items-center justify-center font-bold text-xl shadow-lg">
                             EN
                         </div>
 
@@ -234,7 +234,7 @@
                     </div>
 
 
-                    <div class="space-y-6 text-[15px] leading-8 text-white/80">
+                    <div class="space-y-6 text-[15px] leading-7 md:leading-8 text-white/80">
 
                         <p>
                             <strong class="text-white">VINAP</strong> offers a variety of specialized appraisal services for the valuation of various categories of assets, including those used for financial obligation performance valuation, liquidation of State assets, leasing, buying and selling, collateral, debt settlement, and case management.

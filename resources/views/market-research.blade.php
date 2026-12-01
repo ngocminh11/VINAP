@@ -2,23 +2,23 @@
 
 @section('content')
 
-<section class="py-24 bg-neutral-50">
+<section class="py-8 md:py-24 bg-neutral-50">
 
-    <div class="max-w-7xl mx-auto px-4 md:px-8">
+    <div class="max-w-7xl mx-auto md:px-8">
 
-        <p class="text-brand uppercase tracking-[0.2em] text-sm font-semibold">
+        <p class="text-brand uppercase tracking-[0.2em] text-xs md:text-sm font-semibold">
             Market research
         </p>
 
-        <h1 class="mt-4 text-5xl font-bold">
+        <h1 class="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold">
             Nghiên cứu thị trường
         </h1>
 
-        <div class="mt-2 text-xl italic text-neutral-500">
+        <div class="mt-2 text-lg md:text-xl italic text-neutral-500">
             Market research & analysis
         </div>
 
-        <div class="mt-14 rounded-3xl bg-white border p-10">
+        <div class="mt-8 md:mt-14 rounded-3xl bg-white border p-6 md:p-10">
 
             <div class="space-y-6 text-neutral-700 leading-8">
 

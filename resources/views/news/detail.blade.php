@@ -1,20 +1,20 @@
 @extends('layouts.main')
 
 @section('content')
-<div class="bg-gray-50 py-10">
+<div class="bg-gray-50 md:py-10">
 
-    <div class="max-w-5xl mx-auto px-4 grid lg:grid-cols-12 gap-8">
+    <div class="max-w-5xl mx-auto md:px-4 grid lg:grid-cols-12 gap-6 md:gap-8">
 
         <!-- MAIN -->
         <div class="lg:col-span-8 space-y-6">
 
             <!-- TITLE -->
-            <div class="bg-white border rounded-xl p-6 shadow-sm">
-                <h1 class="text-3xl font-bold text-gray-900 leading-tight">
+            <div class="bg-white border rounded-xl p-5 md:p-6 shadow-sm">
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-900 leading-tight break-words">
                     {{ $news['title'] }}
                 </h1>
 
-                <div class="flex items-center gap-4 text-sm text-gray-500 mt-3">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500 mt-3">
                     <span>🕒 {{ $news['date'] }}</span>
                     <span>👁 {{ $news['views'] ?? 0 }} lượt xem</span>
                 </div>
@@ -27,8 +27,11 @@
             </div>
 
             <!-- CONTENT -->
-            <div class="bg-white border rounded-xl p-6 shadow-sm">
-                <article class="prose max-w-none text-gray-800">
+            <div class="bg-white border rounded-xl p-5 md:p-6 shadow-sm">
+                {{-- Ảnh/bảng/iframe trong nội dung bài viết không được tràn ngang trên mobile --}}
+                <article class="prose max-w-none text-gray-800 break-words
+                                [&_img]:max-w-full [&_img]:h-auto [&_iframe]:max-w-full
+                                [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto">
                     {!! $news['content'] !!}
                 </article>
             </div>
@@ -55,7 +58,7 @@
             <div class="bg-white border rounded-xl p-5 shadow-sm">
                 <h3 class="font-bold text-lg mb-4">Bình luận</h3>
 
-                <textarea class="w-full border rounded-lg p-3 text-sm focus:ring focus:ring-blue-200"
+                <textarea class="w-full border rounded-lg p-3 text-base sm:text-sm focus:ring focus:ring-blue-200"
                           rows="3"
                           placeholder="Nhập bình luận..."></textarea>
 
@@ -99,9 +102,9 @@
 
 <!-- SHARE MODAL -->
 <div id="shareModal"
-     class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+     class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
 
-    <div class="bg-white w-full max-w-md rounded-xl p-6 relative">
+    <div class="bg-white w-full max-w-md rounded-xl p-5 sm:p-6 relative">
 
         <!-- CLOSE -->
         <button onclick="closeShareModal()"
@@ -141,7 +144,7 @@
             <input type="text"
                    id="shareLink"
                    value="{{ request()->fullUrl() }}"
-                   class="flex-1 px-3 py-2 text-sm outline-none">
+                   class="flex-1 min-w-0 px-3 py-2 text-sm outline-none">
 
             <button onclick="copyLink()"
                     class="px-4 py-2 bg-blue-600 text-white text-sm">

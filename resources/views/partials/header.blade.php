@@ -11,29 +11,29 @@ return $path === '/' ? request()->is('/') : request()->is(ltrim($path, '/').'*')
 };
 @endphp
 
-<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-neutral-200">
+<header id="siteHeader" class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-200/80 transition-shadow duration-300">
     <div class="mx-auto max-w-7xl px-3 sm:px-4">
-        <div class="h-16 sm:h-18 flex items-center gap-4">
+        <div class="min-h-16 py-2 flex items-center gap-3 sm:gap-4">
 
             {{-- Logo + Brand --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 min-w-0">
                 <img
                     src="{{ asset('images/vinaplogo.png') }}"
                     onerror="this.onerror=null;this.src='https://vinap.vn/image/data/logo.png';"
-                    alt="VINAP" class="h-9 w-9 sm:h-10 sm:w-10 object-contain"
+                    alt="VINAP" class="h-9 w-9 sm:h-10 sm:w-10 object-contain shrink-0"
                     width="40" height="40" fetchpriority="high" />
-                <div class="leading-tight">
-                    <div class="font-semibold text-neutral-900 text-sm sm:text-base whitespace-nowrap">
+                <div class="leading-tight min-w-0 max-w-[15rem] sm:max-w-[24rem] xl:max-w-[22rem] 2xl:max-w-none">
+                    <div class="font-semibold text-neutral-900 text-[13px] sm:text-base 2xl:whitespace-nowrap">
                         Công ty CP Thẩm định giá &amp; Tư vấn đầu tư Việt Nam
                     </div>
-                    <div class="text-[11px] sm:text-xs text-neutral-500">
+                    <div class="hidden sm:block text-[11px] sm:text-xs text-neutral-500 truncate">
                         CHUYÊN NGHIỆP - MINH BẠCH - CHÍNH XÁC - KHÁCH QUAN
                     </div>
                 </div>
             </a>
 
             {{-- Nav (desktop) --}}
-            <nav class="ml-6 hidden md:flex items-center gap-5">
+            <nav class="ml-auto 2xl:ml-6 hidden xl:flex items-center gap-4 2xl:gap-5">
                 @foreach($nav as $item)
                 @php
                 $active = $isActivePath($item['href']);
@@ -51,15 +51,15 @@ return $path === '/' ? request()->is('/') : request()->is(ltrim($path, '/').'*')
             </nav>
 
             {{-- Search --}}
-            <div class="ml-auto hidden lg:block">
+            <div class="ml-auto hidden 2xl:block">
                 <input type="search" placeholder="Tìm kiếm…"
-                    class="h-9 w-80 rounded-xl border border-neutral-200 px-3 text-sm
+                    class="h-9 w-56 rounded-xl border border-neutral-200 px-3 text-sm
                       focus:outline-none focus:ring-2 focus:ring-brand/30">
             </div>
 
             {{-- Mobile menu button --}}
-            <button class="ml-auto md:hidden p-2 rounded-md border border-neutral-200"
-                data-toggle="mobile-nav" aria-label="Mở menu">
+            <button class="ml-auto xl:hidden p-2.5 rounded-md border border-neutral-200 shrink-0"
+                data-toggle="mobile-nav" aria-label="Mở menu" aria-controls="mobile-nav" aria-expanded="false">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
                     viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
@@ -70,15 +70,28 @@ return $path === '/' ? request()->is('/') : request()->is(ltrim($path, '/').'*')
     </div>
 
     {{-- Mobile nav --}}
-    <div id="mobile-nav" class="md:hidden hidden border-t border-neutral-200 bg-white">
+    <div id="mobile-nav" class="xl:hidden hidden border-t border-neutral-200 bg-white max-h-[calc(100vh-4rem)] overflow-y-auto">
         <div class="max-w-7xl mx-auto px-3 py-2 grid gap-1">
             @foreach($nav as $item)
             @php $active = $isActivePath($item['href']); @endphp
             <a href="{{ $item['href'] }}"
-                class="px-2 py-2 rounded-md text-sm hover:bg-neutral-50
+                class="px-3 py-3 rounded-md text-[15px] hover:bg-neutral-50
                   data-[active=true]:text-brand data-[active=true]:font-semibold"
                 @if($active) aria-current="page" data-active="true" @endif>{{ $item['label'] }}</a>
             @endforeach
+
+            {{-- Liên hệ nhanh trong menu mobile --}}
+            <div class="mt-2 mb-1 grid grid-cols-2 gap-2 border-t border-neutral-100 pt-3">
+                <a href="tel:+84917168816"
+                   class="flex items-center justify-center gap-2 rounded-xl bg-brand px-3 py-3 text-sm font-semibold text-white">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.49a1 1 0 0 1-.5 1.21l-2.26 1.13a11 11 0 0 0 5.52 5.52l1.13-2.26a1 1 0 0 1 1.21-.5l4.49 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+                    0917 168 816
+                </a>
+                <a href="/lien-he"
+                   class="flex items-center justify-center gap-2 rounded-xl border border-neutral-200 px-3 py-3 text-sm font-semibold text-neutral-800">
+                    Gửi yêu cầu
+                </a>
+            </div>
         </div>
     </div>
 </header>
@@ -86,9 +99,18 @@ return $path === '/' ? request()->is('/') : request()->is(ltrim($path, '/').'*')
 <script>
     // Toggle menu mobile
     document.addEventListener('click', (e) => {
+        const menu = document.getElementById('mobile-nav');
         const btn = e.target.closest('[data-toggle="mobile-nav"]');
-        if (!btn) return;
-        document.getElementById('mobile-nav').classList.toggle('hidden');
+        if (btn) {
+            const open = menu.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', String(open));
+            return;
+        }
+        // Chọn một mục trong menu mobile → đóng menu
+        if (e.target.closest('#mobile-nav a')) {
+            menu.classList.add('hidden');
+            document.querySelector('[data-toggle="mobile-nav"]')?.setAttribute('aria-expanded', 'false');
+        }
     });
 
     // Đánh dấu active cho các link anchor (#section) trên cùng trang (home)

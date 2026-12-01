@@ -4,11 +4,11 @@
 <a href="/" class="back-floating">
     ← Back
 </a>
-<div class="max-w-7xl mx-auto px-6 py-12"> {{-- 👈 tăng width container --}}
+<div class="max-w-7xl mx-auto sm:px-6 py-4 md:py-12"> {{-- 👈 tăng width container --}}
 
 {{-- TITLE --}}
-    <div class="text-center mb-16">
-        <h2 class="text-4xl font-bold uppercase tracking-wide text-gray-800">
+    <div class="text-center mb-10 md:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-wide text-gray-800">
         KHỐI NGÂN HÀNG VÀ DOANH NGHIỆP 
         </h2>
         <p class="text-gray-500 mt-3 uppercase tracking-widest text-sm">
@@ -17,13 +17,13 @@
     </div>
 
     {{-- GROUP 1 --}}
-    <div class="mb-16">
+    <div class="mb-10 md:mb-16">
         <h3 class="section-title">
             Sở Tài Nguyên và Môi Trường thành phố Hồ Chí Minh
             <span>Department Of Natural Resources And Environment Of Ho Chi Minh City</span>
         </h3>
 
-        <div class="grid md:grid-cols-2 gap-10">
+        <div class="grid md:grid-cols-2 gap-6 md:gap-10">
 
             <div class="card" data-index="0">
                 <div class="shine"></div><div class="light"></div>
@@ -47,13 +47,13 @@
     </div>
 
     {{-- GROUP 2 --}}
-    <div class="mb-16">
+    <div class="mb-10 md:mb-16">
         <h3 class="section-title">
             Sở Tài Chính tỉnh Bình Dương
             <span>Department of Finance of Binh Duong Province</span>
         </h3>
 
-        <div class="grid md:grid-cols-2 gap-10">
+        <div class="grid md:grid-cols-2 gap-6 md:gap-10">
 
             <div class="card" data-index="2">
                 <div class="shine"></div><div class="light"></div>
@@ -77,13 +77,13 @@
     </div>
 
     {{-- GROUP 3 --}}
-    <div class="mb-16">
+    <div class="mb-10 md:mb-16">
         <h3 class="section-title">
             Tài sản thẩm định khác
             <span>Other Appraisal Assets</span>
         </h3>
 
-        <div class="grid md:grid-cols-2 gap-10">
+        <div class="grid md:grid-cols-2 gap-6 md:gap-10">
 
             {{-- 4 → 11 FULL --}}
             <div class="card" data-index="4">
@@ -444,6 +444,23 @@
     background: rgba(16, 185, 129, 0.22);
     transform: translateX(-3px);
     color: #064e3b;
+}
+
+/* ===== MOBILE / TABLET ===== */
+@media (max-width: 1023px) {
+    /* nút Back nằm trong luồng thay vì nổi đè lên nội dung */
+    .back-floating {
+        position: static;
+        display: inline-block;
+        margin-bottom: 12px;
+    }
+}
+@media (max-width: 767px) {
+    .img { height: 220px; }
+    .content { padding: 16px; }
+    .banking-doc { margin: 32px auto; }
+    .banking-grid { gap: 24px; }
+    .card:hover { transform: none; }
 }
 </style>
 

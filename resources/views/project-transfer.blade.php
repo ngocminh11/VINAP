@@ -2,27 +2,27 @@
 
 @section('content')
 
-<section class="relative overflow-hidden py-20 bg-gradient-to-b from-white via-neutral-50 to-white">
+<section class="relative overflow-hidden py-8 md:py-20 bg-gradient-to-b from-white via-neutral-50 to-white">
 
     {{-- BACKGROUND --}}
     <div class="absolute inset-0 pointer-events-none opacity-[0.04]">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] rounded-full border border-emerald-500"></div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
+    <div class="max-w-7xl mx-auto md:px-8 relative z-10">
 
         {{-- HEADER --}}
-        <div class="text-center mb-14">
+        <div class="text-center mb-8 md:mb-14">
 
-            <p class="uppercase tracking-[0.35em] text-brand text-sm font-semibold">
+            <p class="uppercase tracking-[0.2em] md:tracking-[0.35em] text-brand text-xs md:text-sm font-semibold">
                 VINAP CONSULTING SERVICES
             </p>
 
-            <h1 class="mt-5 text-4xl md:text-6xl font-black text-slate-900 tracking-tight">
+            <h1 class="mt-5 text-3xl sm:text-4xl md:text-6xl font-black text-slate-900 tracking-tight">
                 Tư vấn chuyển nhượng dự án
             </h1>
 
-            <div class="mt-3 text-xl italic text-neutral-400">
+            <div class="mt-3 text-lg md:text-xl italic text-neutral-400">
                 Project for consulting on transfer
             </div>
 
@@ -33,19 +33,19 @@
 
 
         {{-- LANGUAGE SWITCH --}}
-        <div class="flex items-center justify-center mb-12">
+        <div class="flex items-center justify-center mb-8 md:mb-12">
 
             <div class="inline-flex rounded-2xl border border-neutral-200 bg-white p-1 shadow-lg">
 
                 <button id="btnVN"
                     onclick="switchLang('vn')"
-                    class="lang-btn active px-6 py-3 rounded-xl font-semibold transition-all duration-300">
+                    class="lang-btn active px-4 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base rounded-xl font-semibold transition-all duration-300">
                     🇻🇳 Tiếng Việt
                 </button>
 
                 <button id="btnEN"
                     onclick="switchLang('en')"
-                    class="lang-btn px-6 py-3 rounded-xl font-semibold transition-all duration-300">
+                    class="lang-btn px-4 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base rounded-xl font-semibold transition-all duration-300">
                     🇺🇸 English
                 </button>
 
@@ -66,20 +66,20 @@
                 {{-- ================================================= --}}
                 {{-- FRONT --}}
                 {{-- ================================================= --}}
-                <div class="flip-face bg-white border border-neutral-200 rounded-[34px]
+                <div class="flip-face bg-white border border-neutral-200 rounded-3xl md:rounded-[34px]
                             shadow-[0_25px_80px_rgba(0,0,0,0.06)]
                             overflow-hidden">
 
                     {{-- TOP --}}
-                    <div class="relative bg-gradient-to-r from-brand to-emerald-600 p-8 md:p-10 text-white overflow-hidden">
+                    <div class="relative bg-gradient-to-r from-brand to-emerald-600 p-6 md:p-10 text-white overflow-hidden">
 
                         <div class="absolute right-0 top-0 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
 
                         <div class="relative z-10">
 
-                            <div class="flex items-center gap-5">
+                            <div class="flex items-center gap-4 md:gap-5">
 
-                                <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+                                <div class="w-12 h-12 md:w-14 md:h-14 shrink-0 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
 
                                     <svg viewBox="0 0 24 24"
                                         class="w-7 h-7"
@@ -95,7 +95,7 @@
 
                                 <div>
 
-                                    <h2 class="text-3xl font-black">
+                                    <h2 class="text-2xl md:text-3xl font-black">
                                         Nội dung tư vấn
                                     </h2>
 
@@ -116,7 +116,7 @@
                     {{-- CONTENT --}}
                     <div class="content-wrap">
 
-                        <div class="grid md:grid-cols-2 gap-x-12 gap-y-7 text-[15px] leading-8 text-neutral-700">
+                        <div class="grid md:grid-cols-2 gap-x-12 gap-y-5 md:gap-y-7 text-[15px] leading-7 md:leading-8 text-neutral-700">
 
                             <div class="flex gap-4">
                                 <span class="text-brand font-bold">◆</span>
@@ -216,21 +216,21 @@
                 {{-- ================================================= --}}
                 {{-- BACK --}}
                 {{-- ================================================= --}}
-                <div class="flip-face flip-back absolute inset-0
-                            bg-slate-950 text-white rounded-[34px]
+                <div class="flip-face flip-back
+                            bg-slate-950 text-white rounded-3xl md:rounded-[34px]
                             overflow-hidden
                             shadow-[0_25px_80px_rgba(0,0,0,0.12)]">
 
                     {{-- TOP --}}
-                    <div class="relative bg-gradient-to-r from-slate-900 to-slate-800 p-8 md:p-10 overflow-hidden">
+                    <div class="relative bg-gradient-to-r from-slate-900 to-slate-800 p-6 md:p-10 overflow-hidden">
 
                         <div class="absolute right-0 top-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl"></div>
 
                         <div class="relative z-10">
 
-                            <div class="flex items-center gap-5">
+                            <div class="flex items-center gap-4 md:gap-5">
 
-                                <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center">
+                                <div class="w-12 h-12 md:w-14 md:h-14 shrink-0 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center">
 
                                     <svg viewBox="0 0 24 24"
                                         class="w-7 h-7"
@@ -246,7 +246,7 @@
 
                                 <div>
 
-                                    <h2 class="text-3xl font-black">
+                                    <h2 class="text-2xl md:text-3xl font-black">
                                         Consulting Services
                                     </h2>
 
@@ -267,7 +267,7 @@
                     {{-- CONTENT --}}
                     <div class="content-wrap">
 
-                        <div class="grid md:grid-cols-2 gap-x-12 gap-y-7 text-[15px] leading-8 text-white/80">
+                        <div class="grid md:grid-cols-2 gap-x-12 gap-y-5 md:gap-y-7 text-[15px] leading-7 md:leading-8 text-white/80">
 
                             <div class="flex gap-4">
                                 <span class="text-emerald-300 font-bold">◆</span>
@@ -381,14 +381,17 @@
     perspective:2200px;
 }
 
+/* 2 mặt chồng lên cùng 1 ô grid → thẻ tự cao bằng mặt dài hơn,
+   không cần min-height cố định (trước bị cắt chữ / thừa khoảng trắng trên mobile) */
 .flip-card{
+    display:grid;
     transform-style:preserve-3d;
-    min-height:760px;
     max-width:1180px;
     margin:auto;
 }
 
 .flip-face{
+    grid-area:1 / 1;
     backface-visibility:hidden;
     -webkit-backface-visibility:hidden;
 }
@@ -416,13 +419,8 @@
 }
 
 @media(max-width:768px){
-
-    .flip-card{
-        min-height:1450px;
-    }
-
     .content-wrap{
-        padding:28px;
+        padding:24px 20px;
     }
 }
 

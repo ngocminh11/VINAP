@@ -4,9 +4,9 @@
 @section('content')
 
 {{-- LOGO BACKGROUND --}}
-    <div class="fixed inset-0 flex items-center justify-center pointer-events-none z-0">
+    <div class="fixed inset-0 flex items-center justify-center pointer-events-none -z-10">
         <img src="{{ asset('images/vinaplogo.png') }}"
-             class="w-[400px] md:w-[700px] lg:w-[900px] opacity-[0.1] contrast-125 select-none"
+             class="w-[400px] md:w-[700px] lg:w-[900px] opacity-[0.08] mix-blend-multiply select-none"
              alt="">
     </div>
 

@@ -1,12 +1,12 @@
-<footer class="mt-20">
+<footer class="mt-6 md:mt-10">
 
-    {{-- CTA --}}
-    <section class="section">
-        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-brand to-emerald-600 text-white p-8 md:p-10">
+    {{-- CTA (id="contact" để các link /#contact cuộn tới đây) --}}
+    <section id="contact" class="max-w-[1320px] mx-auto px-4 md:px-6 scroll-mt-24">
+        <div class="relative rounded-2xl md:rounded-3xl overflow-hidden bg-gradient-to-br from-brand to-emerald-600 text-white p-6 md:p-10">
 
-            <div class="flex flex-col md:flex-row items-center gap-6">
+            <div class="flex flex-col md:flex-row items-center gap-5 md:gap-6 text-center md:text-left">
                 <div class="flex-1">
-                    <h3 class="text-2xl font-semibold">
+                    <h3 class="text-xl md:text-2xl font-semibold">
                         Cần báo giá thẩm định 
                     </h3>
                     <p class="text-white/90 text-sm mt-2">
@@ -15,7 +15,7 @@
                 </div>
 
                 <button onclick="openContactModal()"
-                    class="px-6 py-3 bg-white text-brand rounded-xl font-semibold">
+                    class="w-full md:w-auto px-6 py-3 bg-white text-brand rounded-xl font-semibold">
                     Liên hệ ngay
                 </button>
             </div>
@@ -24,8 +24,8 @@
     </section>
 
     {{-- FOOTER --}}
-    <section class="mt-12 border-t bg-white">
-        <div class="section py-10 grid md:grid-cols-3 gap-8">
+    <section class="mt-10 md:mt-16 border-t bg-white">
+        <div class="max-w-[1320px] mx-auto px-4 md:px-6 py-8 md:py-10 grid sm:grid-cols-2 md:grid-cols-3 gap-8">
 
             <div>
                 <h4 class="font-semibold text-sm uppercase">VINAP</h4>
@@ -63,10 +63,10 @@
 
     {{-- MODAL --}}
     <div id="contactModal"
-         class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[9999]">
+         class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[9999] p-4">
 
         <div id="modalBox"
-             class="bg-white w-full max-w-md rounded-2xl p-6 relative
+             class="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl p-5 sm:p-6 relative
                     opacity-0 scale-95 transition-all duration-300">
 
             <button onclick="closeContactModal()"
@@ -76,12 +76,13 @@
 
             <form id="contactForm" class="space-y-3">
 
-                <input name="name" required class="w-full border p-2 rounded" placeholder="Họ tên">
-                <input name="phone" required class="w-full border p-2 rounded" placeholder="SĐT">
-                <input name="email" class="w-full border p-2 rounded" placeholder="Email">
-                <input name="address" class="w-full border p-2 rounded" placeholder="Địa chỉ">
+                {{-- text-base (16px) để iPhone không tự zoom khi chạm vào ô nhập --}}
+                <input name="name" required class="w-full border p-2.5 rounded text-base" placeholder="Họ tên">
+                <input name="phone" required type="tel" inputmode="tel" class="w-full border p-2.5 rounded text-base" placeholder="SĐT">
+                <input name="email" type="email" class="w-full border p-2.5 rounded text-base" placeholder="Email">
+                <input name="address" class="w-full border p-2.5 rounded text-base" placeholder="Địa chỉ">
 
-                <button class="w-full bg-brand text-white py-2 rounded">
+                <button class="w-full bg-brand text-white py-2.5 rounded">
                     Gửi
                 </button>
             </form>

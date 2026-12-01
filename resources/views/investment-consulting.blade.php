@@ -2,26 +2,26 @@
 
 @section('content')
 
-<section class="py-24 bg-white">
+<section class="py-8 md:py-24 bg-white rounded-2xl md:rounded-none">
 
     <div class="max-w-7xl mx-auto px-4 md:px-8">
 
-        <p class="text-brand uppercase tracking-[0.2em] text-sm font-semibold">
+        <p class="text-brand uppercase tracking-[0.2em] text-xs md:text-sm font-semibold">
             Investment consulting
         </p>
 
-        <h1 class="mt-4 text-5xl font-bold">
+        <h1 class="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold">
             Tư vấn đầu tư - BĐS
         </h1>
 
-        <div class="mt-2 text-xl italic text-neutral-500">
+        <div class="mt-2 text-lg md:text-xl italic text-neutral-500">
             Real estate investment consulting
         </div>
 
-        <div class="mt-14 grid lg:grid-cols-2 gap-8">
+        <div class="mt-8 md:mt-14 grid lg:grid-cols-2 gap-6 md:gap-8">
 
-            <div class="rounded-3xl border p-8">
-                <h3 class="text-2xl font-semibold mb-5">
+            <div class="rounded-3xl border p-6 md:p-8">
+                <h3 class="text-xl md:text-2xl font-semibold mb-5">
                     Tư vấn đầu tư
                 </h3>
 
@@ -30,8 +30,8 @@
                 </p>
             </div>
 
-            <div class="rounded-3xl border p-8 bg-slate-950 text-white">
-                <h3 class="text-2xl font-semibold mb-5">
+            <div class="rounded-3xl border p-6 md:p-8 bg-slate-950 text-white">
+                <h3 class="text-xl md:text-2xl font-semibold mb-5">
                     Investment advisory
                 </h3>
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" class="h-full" style="font-size: 125%;">
+<html lang="vi" class="h-full">
 
 <head>
     <meta charset="utf-8">
@@ -19,6 +19,15 @@
 
     {{-- DESIGN SYSTEM --}}
     <style>
+        /* ===== RESPONSIVE BASE =====
+           Cỡ chữ gốc tăng dần theo màn hình (trước đây cố định 125% → điện thoại bị to quá) */
+        html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+        @media (min-width: 1024px) { html { font-size: 112.5%; } }
+        @media (min-width: 1536px) { html { font-size: 125%; } }
+        /* Chặn cuộn ngang do phần tử trang trí tràn ra ngoài */
+        html, body { overflow-x: clip; max-width: 100%; }
+        img, video, iframe { max-width: 100%; }
+
         /* TYPO */
         .heading-xl { font-weight:800; line-height:1.2; }
         .heading-lg { font-weight:700; }
@@ -26,113 +35,13 @@
         .kicker { font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; color:#198e82; font-weight:600;}
 
         /* SPACING */
-        .section { margin-top:5rem; }
-        .section-sm { margin-top:3rem; }
-
-        /* CORE VALUES CIRCLE */
-        .icon-box {
-            width: 50px;
-            height: 50px;
-            border-radius: 9999px;
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
-        }
-        .core-item:hover .icon-box {
-            transform: scale(1.12);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+        .section { margin-top:3rem; }
+        .section-sm { margin-top:2rem; }
+        @media (min-width: 768px) {
+            .section { margin-top:5rem; }
+            .section-sm { margin-top:3rem; }
         }
 
-        .core-circle {
-            position: relative;
-            width: 340px;
-            height: 340px;
-            max-width: min(340px, 85vw);
-            max-height: min(340px, 85vw);
-        }
-        .core-circle:hover .core-inner {
-            box-shadow: inset 0 8px 22px rgba(14, 165, 233, 0.14);
-        }
-
-        /* Góc 0° = đỉnh, quay kim đồng hồ: trên-phải=emerald, dưới-phải=orange, dưới-trái=amber, trên-trái=sky */
-        .core-ring {
-            position: absolute;
-            inset: 0;
-            border-radius: 9999px;
-            background: conic-gradient(
-                #10b981 0deg 90deg,
-                #f97316 90deg 180deg,
-                #f59e0b 180deg 270deg,
-                #0ea5e9 270deg 360deg
-            );
-            -webkit-mask: radial-gradient(circle, transparent 58%, black 60%);
-            mask: radial-gradient(circle, transparent 58%, black 60%);
-            transform-origin: 50% 50%;
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
-        }
-
-        .core-inner {
-            position: absolute;
-            inset: 70px;
-            background: white;
-            border-radius: 9999px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.08);
-            z-index: 5;
-            transition: box-shadow 0.45s ease;
-        }
-
-        /* Vào viewport: stagger */
-        @media (prefers-reduced-motion: no-preference) {
-            #coreValuesSectionReveal.reveal .core-values-head,
-            #coreValuesSectionReveal.reveal .core-values-grid .core-item,
-            #coreValuesSectionReveal.reveal #coreCircle {
-                opacity: 0;
-                transform: translateY(28px);
-            }
-            #coreValuesSectionReveal.reveal #coreCircle {
-                transform: translateY(28px) scale(0.94);
-            }
-            #coreValuesSectionReveal.reveal.active .core-values-head {
-                opacity: 1;
-                transform: translateY(0);
-                transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                            transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-            }
-            #coreValuesSectionReveal.reveal.active .core-values-grid .core-item {
-                opacity: 1;
-                transform: translateY(0);
-                transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                            transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-            }
-            #coreValuesSectionReveal.reveal.active .core-values-grid .core-item[data-stagger="0"] {
-                transition-delay: 0.08s;
-            }
-            #coreValuesSectionReveal.reveal.active .core-values-grid .core-item[data-stagger="1"] {
-                transition-delay: 0.16s;
-            }
-            #coreValuesSectionReveal.reveal.active .core-values-grid .core-item[data-stagger="2"] {
-                transition-delay: 0.28s;
-            }
-            #coreValuesSectionReveal.reveal.active .core-values-grid .core-item[data-stagger="3"] {
-                transition-delay: 0.36s;
-            }
-            #coreValuesSectionReveal.reveal.active #coreCircle {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-                transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
-                            transform 0.8s cubic-bezier(0.34, 1.2, 0.64, 1) 0.12s;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            #coreValuesSectionReveal.reveal .core-values-head,
-            #coreValuesSectionReveal.reveal .core-values-grid .core-item,
-            #coreValuesSectionReveal.reveal #coreCircle {
-                opacity: 1;
-                transform: none;
-            }
-        }
         /* CARD */
         .card {
             background:rgba(255,255,255,.95);
@@ -251,7 +160,7 @@
 
 /* Title */
 .news-title {
-    font-size: 28px;
+    font-size: clamp(22px, 5vw, 28px);
     font-weight: 800;
     line-height: 1.4;
     color: #111827;
@@ -442,21 +351,39 @@
         </div>
     </div>
 </div>
-    {{-- HEADER --}}
-    <header class="bg-white border-b sticky top-0 z-50">
-        @include('partials.header')
-    </header>
+    {{-- HEADER (partial đã có thẻ <header> sticky riêng) --}}
+    @include('partials.header')
 
     {{-- CONTENT --}}
     <main class="w-full">
-    <div class="max-w-[1320px] mx-auto px-4 md:px-6 py-10">
+    <div class="max-w-[1320px] mx-auto px-4 md:px-6 py-6 md:py-10">
         @yield('content')
     </div>
     </main>
     {{-- FOOTER --}}
-    <footer class="bg-white border-t mt-10">
-        @include('partials.footer')
-    </footer>
+    @include('partials.footer')
+
+    {{-- NÚT LIÊN HỆ NỔI --}}
+    <div class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 flex flex-col items-center gap-3">
+        <button type="button" id="toTop" aria-label="Lên đầu trang"
+                class="fab h-11 w-11 bg-white text-slate-700 ring-1 ring-neutral-200 duration-300"
+                onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m5 15 7-7 7 7"/></svg>
+        </button>
+        <a href="https://zalo.me/0917168816" target="_blank" rel="noopener" aria-label="Chat Zalo"
+           class="fab bg-[#0068ff] text-white text-[13px] font-extrabold tracking-tight">Zalo</a>
+        <a href="tel:+84917168816" aria-label="Gọi hotline 0917 168 816"
+           class="fab fab-call relative isolate bg-brand text-white">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.49a1 1 0 0 1-.5 1.21l-2.26 1.13a11 11 0 0 0 5.52 5.52l1.13-2.26a1 1 0 0 1 1.21-.5l4.49 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+        </a>
+    </div>
+    <script>
+        (() => {
+            const btn = document.getElementById('toTop');
+            const sync = () => btn.classList.toggle('is-visible', window.scrollY > 600);
+            addEventListener('scroll', sync, { passive: true }); sync();
+        })();
+    </script>
 
     {{-- ANIMATION SCRIPT --}}
     <script>
@@ -482,15 +409,20 @@ document.addEventListener("DOMContentLoaded", () => {
         tryHideLoader();
     }
 
-    function tryHideLoader() {
-        if (document.readyState === 'complete' && appReady) {
-            const loader = document.getElementById('global-loader');
-            if (!loader) return;
-
-            loader.classList.add('hidden');
-            setTimeout(() => loader.remove(), 700);
-        }
+    function hideLoader() {
+        const loader = document.getElementById('global-loader');
+        if (!loader || loader.dataset.hiding) return;
+        loader.dataset.hiding = '1';
+        loader.classList.add('hidden');
+        setTimeout(() => loader.remove(), 700);
     }
+
+    function tryHideLoader() {
+        if (document.readyState === 'complete' && appReady) hideLoader();
+    }
+
+    /* Mạng chậm / ảnh ngoài bị treo: không bắt người xem chờ quá 2.5s */
+    setTimeout(hideLoader, 2500);
 
     /* load toàn bộ asset */
     window.addEventListener('load', () => {

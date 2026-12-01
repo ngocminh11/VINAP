@@ -68,7 +68,45 @@
 
 /* header shadow khi cuộn */
 #siteHeader.is-scrolled {
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    background-color: rgba(255, 255, 255, .96);
+}
+
+/* ===== Nút liên hệ nổi (gọi / Zalo / lên đầu trang) ===== */
+.fab {
+    @apply flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition
+           hover:-translate-y-0.5 hover:shadow-xl active:scale-95;
+}
+
+.fab-call::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: inherit;
+    z-index: -1;
+    animation: fabPulse 2s ease-out infinite;
+}
+
+@keyframes fabPulse {
+    0% { transform: scale(1); opacity: .55; }
+    100% { transform: scale(1.7); opacity: 0; }
+}
+
+#toTop {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+}
+
+#toTop.is-visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fab-call::before { animation: none; }
 }
 
 /* ===== About page polish ===== */
@@ -125,6 +163,21 @@
 table {
     border-collapse: separate;
     border-spacing: 0;
+}
+
+/* Bảng 2 cột → xếp dọc trên mobile */
+@media (max-width: 767px) {
+    .tbl-stack,
+    .tbl-stack tbody,
+    .tbl-stack tr,
+    .tbl-stack td {
+        display: block;
+        width: 100%;
+    }
+
+    .tbl-stack colgroup {
+        display: none;
+    }
 }
 
 /* ===== Document (Open Letter) ===== */

@@ -6,9 +6,9 @@
 <div class="relative">
 
     {{-- BACKGROUND LOGO --}}
-    <div class="fixed inset-0 flex items-center justify-center pointer-events-none z-0">
+    <div class="fixed inset-0 flex items-center justify-center pointer-events-none -z-10">
         <img src="{{ asset('images/vinaplogo.png') }}"
-             class="w-[400px] md:w-[700px] lg:w-[900px] opacity-[0.1] select-none"
+             class="w-[400px] md:w-[700px] lg:w-[900px] opacity-[0.08] mix-blend-multiply select-none"
              alt="">
     </div>
 
@@ -24,7 +24,7 @@
         {{-- HEADER --}}
         <section class="sec gradient-border">
             <p class="sec-kicker">CAPABILITY STATEMENT</p>
-            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
                 Hồ sơ năng lực <span class="text-brand">/ Capability Profile</span>
             </h1>
             <p class="mt-2 text-neutral-600">Nhân sự chủ chốt của VINAP.</p>
@@ -34,7 +34,8 @@
         <section class="mt-8">
 
             {{-- DESKTOP --}}
-            <div class="hidden md:block bg-white rounded-2xl shadow overflow-hidden border">
+            {{-- Bảng 4 cột chỉ hiện từ lg; dưới lg dùng dạng thẻ (tablet dọc bảng bị quá hẹp) --}}
+            <div class="hidden lg:block bg-white rounded-2xl shadow overflow-hidden border">
                 <table class="w-full text-sm table-fixed">
 
                     <colgroup>
@@ -148,7 +149,7 @@
             </div>
 
             {{-- MOBILE --}}
-            <div class="md:hidden space-y-4">
+            <div class="lg:hidden grid sm:grid-cols-2 gap-4">
                 @foreach($team as $i => $m)
 
                 @php
@@ -171,14 +172,29 @@
                          class="w-full h-[200px] object-cover rounded-lg mb-3 cursor-pointer"
                          onclick="openPreview(this.src)">
 
-                    <div class="font-bold">{{ $m['name'] }}</div>
+                    <div class="font-bold">{{ $i + 1 }}. {{ $m['name'] }}</div>
                     <div class="text-xs text-neutral-600">{{ $m['role_vi'] ?? '' }}</div>
+                    @if(!empty($m['role_en']))
+                    <div class="text-xs italic text-neutral-500">{{ $m['role_en'] }}</div>
+                    @endif
+
+                    @if(!empty($m['certs']))
+                    <ul class="mt-2 text-xs space-y-1 text-neutral-700">
+                        @foreach($m['certs'] as $c)
+                        <li>• {!! $c !!}</li>
+                        @endforeach
+                    </ul>
+                    @endif
 
                     <div class="mt-2 text-sm space-y-1">
                         @foreach(($m['exp_vi'] ?? []) as $vi)
                         <div>+ {{ $vi }}</div>
                         @endforeach
                     </div>
+
+                    @if(!empty($m['years']))
+                    <div class="mt-2 text-xs text-neutral-600">{{ $m['years'] }} năm kinh nghiệm</div>
+                    @endif
 
                 </article>
                 @endforeach
@@ -206,6 +222,7 @@ function openPreview(src) {
 
 document.getElementById('imgPreview').onclick = function () {
     this.classList.add('hidden');
+    this.classList.remove('flex');
 };
 </script>
 

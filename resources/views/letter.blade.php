@@ -3,9 +3,9 @@
 
 @section('content')
 {{-- LOGO BACKGROUND --}}
-    <div class="fixed inset-0 flex items-center justify-center pointer-events-none z-0">
+    <div class="fixed inset-0 flex items-center justify-center pointer-events-none -z-10">
         <img src="{{ asset('images/vinaplogo.png') }}"
-             class="w-[400px] md:w-[700px] lg:w-[900px] opacity-[0.1] contrast-125 select-none"
+             class="w-[400px] md:w-[700px] lg:w-[900px] opacity-[0.08] mix-blend-multiply select-none"
              alt="">
     </div>
 {{-- Breadcrumb --}}
@@ -18,7 +18,7 @@
 {{-- Hero --}}
 <section class="sec gradient-border">
     <p class="sec-kicker">OPEN LETTER</p>
-    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mt-1">
+    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mt-1">
         Thư gửi Quý Khách hàng <span class="text-brand">/ Dear Clients</span>
     </h1>
     <p class="mt-2 text-neutral-600">Chúng tôi trân trọng cảm ơn sự tin tưởng và đồng hành cùng VINAP.</p>
@@ -66,7 +66,7 @@
             <h3 class="text-lg md:text-xl font-bold">Cần báo giá hoặc lịch trình thực hiện?</h3>
             <p class="text-sm text-neutral-600 mt-1">Gửi mô tả tài sản, mục đích và thời hạn; chúng tôi phản hồi trong ngày làm việc.</p>
         </div>
-        <div class="flex gap-3">
+        <div class="flex flex-wrap gap-3">
             <a class="btn-primary" href="/#contact">Liên hệ ngay</a>
             <a class="btn-ghost" href="#">Tải biểu mẫu</a>
         </div>
@@ -82,7 +82,8 @@
 
     <div class="bg-white rounded-2xl shadow-soft overflow-hidden border border-neutral-200/70">
         <div class="overflow-x-auto">
-            <table class="w-full text-[13px] md:text-sm table-fixed">
+            {{-- tbl-stack: trên mobile mỗi dòng xếp dọc (tên ở trên, lời khen ở dưới) thay vì cuộn ngang --}}
+            <table class="tbl-stack w-full text-[13px] md:text-sm table-fixed">
                 <colgroup>
                     <col class="w-[320px] md:w-[360px]">
                     <col>
@@ -95,7 +96,7 @@
                     @endphp
                     <tr class="align-top odd:bg-white even:bg-brand-50/40">
                         {{-- Cột trái: tên, chức danh VI/EN --}}
-                        <td class="p-4 md:p-5 border-b border-neutral-200/70">
+                        <td class="p-4 pb-0 md:p-5 md:border-b border-neutral-200/70">
                             <div class="font-semibold text-neutral-900">{{ $t['person'] }}</div>
                             @if(!empty($t['role_vi']))
                             <div class="text-xs text-neutral-700">{{ $t['role_vi'] }}</div>
@@ -140,7 +141,7 @@
                     <h3 class="text-xl font-bold">Hợp tác cùng VINAP</h3>
                     <p class="text-sm text-neutral-600 mt-1">Chúng tôi sẵn sàng đồng hành trong từng quyết định quan trọng.</p>
                 </div>
-                <div class="flex gap-3">
+                <div class="flex flex-wrap gap-3">
                     <a class="btn-primary" href="/#services">Xem dịch vụ</a>
                     <a class="btn-ghost" href="/gioi-thieu">Hồ sơ năng lực</a>
                 </div>
