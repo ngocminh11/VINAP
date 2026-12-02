@@ -174,10 +174,73 @@ return [
         ',
     ],
 ],
-        'cases' => [
-            ['tag' => 'Năng lượng', 'title' => 'Định giá nhà máy điện mặt trời 120MWp', 'img' => 'https://picsum.photos/seed/solar/1200/800'],
-            ['tag' => 'Hạ tầng', 'title' => 'Định giá khu công nghiệp miền Nam', 'img' => 'https://picsum.photos/seed/infra/1200/800'],
-            ['tag' => 'Thương mại', 'title' => 'Đấu giá trung tâm thương mại TP.HCM', 'img' => 'https://picsum.photos/seed/mall/1200/800'],
+    ],
+
+    /*
+     * Dự án tiêu biểu (trang chủ) — lấy từ các thẻ có hình ở /linh-vuc/government và /linh-vuc/banking.
+     * Trang chủ xáo trộn ngẫu nhiên mỗi lần tải. Khi có ảnh riêng cho từng dự án, chỉ cần đổi 'img'.
+     * sector: government | banking  → nút "Xem chi tiết" dẫn về /linh-vuc/{sector}
+     */
+    'projects' => [
+        [
+            'sector' => 'government', 'client' => 'Sở TN&MT TP.HCM', 'img' => 'images/goverment/image.png',
+            'title'  => 'Khu đất số 124/9D đường Ung Văn Khiêm, phường 25, quận Bình Thạnh của Công ty Cổ phần Tập đoàn Tân Thành Đô',
+            'title_en' => 'Plot No. 124/9D Ung Van Khiem Street, Ward 25, Binh Thanh District of New City Group Joint Stock Company.',
+        ],
+        [
+            'sector' => 'government', 'client' => 'Sở TN&MT TP.HCM', 'img' => 'images/goverment/image.png',
+            'title'  => 'Khu đất số 291/2 đường Lũy Bán Bích, phường Hòa Thạnh, quận Tân Phú của Công ty Cổ phần Địa ốc Sài Gòn Thương Tín',
+            'title_en' => 'Plot No. 291/2 Luy Ban Bich Street, Hoa Thanh Ward, Tan Phu District of Sai Gon Thuong Tin Real Estate Joint Stock Company',
+        ],
+        [
+            'sector' => 'government', 'client' => 'Sở Tài chính Bình Dương', 'img' => 'images/goverment/image.png',
+            'title'  => 'Khu đất 43ha, phường Hòa Phú, thành phố Thủ Dầu Một, tỉnh Bình Dương',
+            'title_en' => '43-hectare site, Hoa Phu Ward, Thu Dau Mot City, Binh Duong Province.',
+        ],
+        [
+            'sector' => 'government', 'client' => 'Sở Tài chính Bình Dương', 'img' => 'images/goverment/image.png',
+            'title'  => 'Khu đất 145ha, phường Hòa Phú, thành phố Thủ Dầu Một, tỉnh Bình Dương',
+            'title_en' => '145-hectare site, Hoa Phu ward, Thu Dau Mot City, Binh Duong Province.',
+        ],
+        [
+            'sector' => 'banking', 'client' => 'Sở Tài chính TP.HCM', 'img' => 'images/goverment/image.png',
+            'title'  => 'Hội đồng định giá tài sản thường xuyên trong tố tụng hình sự cấp thành phố, Lô hàng vi phạm.',
+            'title_en' => 'The Council for regular asset valuation in City-level criminal proceedings - Ho Chi Minh City Department of Finance, Violating shipment.',
+        ],
+        [
+            'sector' => 'banking', 'client' => 'Sở Tài chính TP.HCM', 'img' => 'images/goverment/image.png',
+            'title'  => 'Sở Tài Chính thành phố Hồ Chí Minh, Thanh lý danh mục 36 món.',
+            'title_en' => 'Department Of Finance, Ho Chi Minh City, Liquidation of list of 36 goods.',
+        ],
+        [
+            'sector' => 'banking', 'client' => 'Phòng TC-KH Phú Quốc', 'img' => 'images/goverment/image.png',
+            'title'  => 'Thanh lý 12 dãy phòng học tại xã Bãi Thơm, thành phố Phú Quốc.',
+            'title_en' => 'Liquidation of 12 classroom blocks in Bai Thom commune, Phu Quoc City.',
+        ],
+        [
+            'sector' => 'banking', 'client' => 'Cục Điều tra chống buôn lậu', 'img' => 'images/goverment/image.png',
+            'title'  => 'Lô hàng vi phạm máy móc thiết bị của Công ty TNHH Thương mại M.I.C.',
+            'title_en' => 'Shipment of violating machinery and equipment of M.I.C Trading Company Limited.',
+        ],
+        [
+            'sector' => 'banking', 'client' => 'Long Xuyên, An Giang', 'img' => 'images/goverment/image.png',
+            'title'  => 'Dự án Khu đô thị Golden City An Giang và Khu liên hợp văn hóa, thể thao, dịch vụ, hội chợ triển lãm và dân cư phường Mỹ Hòa, thành phố Long Xuyên, tỉnh An Giang.',
+            'title_en' => 'Golden City An Giang Urban Area Project and Cultural, Sports, Service, Exhibition Fair and Residential Complex in My Hoa Ward, Long Xuyen City, An Giang Province.',
+        ],
+        [
+            'sector' => 'banking', 'client' => 'Tập đoàn Sao Mai', 'img' => 'images/goverment/image.png',
+            'title'  => 'Dự án Nhà máy điện mặt trời Sao Mai, xã An Hảo, huyện Tịnh Biên, tỉnh An Giang của Công ty Cổ phần Tập đoàn Sao Mai.',
+            'title_en' => 'Sao Mai Solar Power Plant Project, An Hao Commune, Tinh Bien District, An Giang Province of Sao Mai Group Corporation.',
+        ],
+        [
+            'sector' => 'banking', 'client' => 'NM Năng lượng Mặt trời Văn Giáo', 'img' => 'images/goverment/image.png',
+            'title'  => 'Dự án Nhà máy điện mặt trời Văn Giáo 1, xã An Cư, huyện Tịnh Biên, tỉnh An Giang của Công ty CP Nhà máy Năng lượng Mặt trời Văn Giáo.',
+            'title_en' => 'Van Giao 1 Solar Power Plant Project, An Cu Commune, Tinh Bien District, An Giang Province of Van Giao Solarenergy Plant Joint Stock Company.',
+        ],
+        [
+            'sector' => 'banking', 'client' => 'Tri Tôn, An Giang', 'img' => 'images/goverment/image.png',
+            'title'  => 'Dự án đầu tư xây dựng Khu dân cư – Trung tâm thương mại hướng Đông, thị trấn Tri Tôn, tỉnh An Giang.',
+            'title_en' => 'Investment project to build residential area - commercial center facing East, Tri Ton town, An Giang Province.',
         ],
     ],
 

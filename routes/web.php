@@ -152,7 +152,9 @@ Route::middleware(['anti.spam'])->group(function () {
             $site['home'],
             [
                 'laws'  => $site['laws'],
-                'links' => $site['links']
+                'links' => $site['links'],
+                // Dự án tiêu biểu: xáo trộn mỗi lần tải trang → 3 dự án đầu tiên luôn ngẫu nhiên
+                'projects' => collect($site['projects'] ?? [])->shuffle()->values()->all(),
             ]
         ));
     })->name('home');

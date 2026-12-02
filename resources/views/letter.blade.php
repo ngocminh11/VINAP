@@ -16,12 +16,25 @@
 </nav>
 
 {{-- Hero --}}
+{{-- Hero + lời mời hợp tác gộp chung 1 khối trên cùng --}}
 <section class="sec gradient-border">
-    <p class="sec-kicker">OPEN LETTER</p>
-    <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mt-1">
-        Thư gửi Quý Khách hàng <span class="text-brand">/ Dear Clients</span>
-    </h1>
-    <p class="mt-2 text-neutral-600">Chúng tôi trân trọng cảm ơn sự tin tưởng và đồng hành cùng VINAP.</p>
+    <div class="flex flex-col lg:flex-row lg:items-end gap-5 lg:gap-10">
+        <div class="flex-1 min-w-0">
+            <p class="sec-kicker">OPEN LETTER</p>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mt-1">
+                Thư gửi Quý Khách hàng <span class="text-brand">/ Dear Clients</span>
+            </h1>
+            <p class="mt-2 text-neutral-600">Chúng tôi trân trọng cảm ơn sự tin tưởng và đồng hành cùng VINAP.</p>
+            <p class="mt-1 text-neutral-600">
+                <b class="font-semibold text-neutral-800">Hợp tác cùng VINAP</b> –
+                chúng tôi sẵn sàng đồng hành trong từng quyết định quan trọng.
+            </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+            <a class="btn-primary" href="/#services">Xem dịch vụ</a>
+            <a class="btn-ghost" href="{{ route('capacity') }}">Hồ sơ năng lực</a>
+        </div>
+    </div>
 </section>
 
 {{-- Thư ngỏ song ngữ --}}
@@ -57,20 +70,6 @@
             </ul>
         </div>
     </article>
-</section>
-
-{{-- CTA nhỏ --}}
-<section class="mt-6 sec reveal">
-    <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
-        <div class="flex-1">
-            <h3 class="text-lg md:text-xl font-bold">Cần báo giá hoặc lịch trình thực hiện?</h3>
-            <p class="text-sm text-neutral-600 mt-1">Gửi mô tả tài sản, mục đích và thời hạn; chúng tôi phản hồi trong ngày làm việc.</p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-            <a class="btn-primary" href="/#contact">Liên hệ ngay</a>
-            <a class="btn-ghost" href="#">Tải biểu mẫu</a>
-        </div>
-    </div>
 </section>
 
 {{-- Testimonials: bảng 2 cột kiểu mẫu nghiêm túc --}}
@@ -132,62 +131,4 @@
     </div>
 </section>
 
-{{-- Main + Sidebar: chung hàng --}}
-<section class="mt-10 grid lg:grid-cols-3 gap-6">
-    <div class="lg:col-span-2">
-        <div class="sec gradient-border">
-            <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
-                <div class="flex-1">
-                    <h3 class="text-xl font-bold">Hợp tác cùng VINAP</h3>
-                    <p class="text-sm text-neutral-600 mt-1">Chúng tôi sẵn sàng đồng hành trong từng quyết định quan trọng.</p>
-                </div>
-                <div class="flex flex-wrap gap-3">
-                    <a class="btn-primary" href="/#services">Xem dịch vụ</a>
-                    <a class="btn-ghost" href="/gioi-thieu">Hồ sơ năng lực</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <aside class="space-y-6">
-        <div class="sec">
-            <div class="sec-head">
-                <div class="w-1.5 h-6 rounded bg-accent"></div>
-                <h3 class="font-semibold text-lg">Dịch vụ nổi bật</h3>
-            </div>
-            <div class="grid gap-3">
-                @foreach(($featured ?? []) as $f)
-                <a href="/#services" class="block rounded-xl overflow-hidden shadow-soft">
-                    <img src="{{ $f['img'] }}" class="w-full h-28 object-cover" alt="">
-                    <div class="px-3 py-2 text-sm">{{ $f['title'] }}</div>
-                </a>
-                @endforeach
-            </div>
-        </div>
-
-        <div class="sec">
-            <div class="sec-head">
-                <div class="w-1.5 h-6 rounded bg-accent"></div>
-                <h3 class="font-semibold text-lg">Văn bản pháp luật</h3>
-            </div>
-            <ul class="space-y-2 text-sm">
-                @foreach(($laws ?? []) as $law)
-                <li class="flex gap-2"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-accent"></span>{{ $law }}</li>
-                @endforeach
-            </ul>
-        </div>
-
-        <div class="sec">
-            <div class="sec-head">
-                <div class="w-1.5 h-6 rounded bg-accent"></div>
-                <h3 class="font-semibold text-lg">Liên kết web</h3>
-            </div>
-            <ul class="space-y-2 text-sm">
-                @foreach(($links ?? []) as $l)
-                <li><a class="hover:text-brand" href="{{ $l['href'] }}">{{ $l['label'] }}</a></li>
-                @endforeach
-            </ul>
-        </div>
-    </aside>
-</section>
 @endsection
